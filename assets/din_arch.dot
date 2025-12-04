@@ -1,0 +1,37 @@
+digraph DIN {
+    rankdir=TB;
+    fontname="Arial";
+    node [shape=box style="rounded,filled" color="#4A90E2" fontname="Arial" fontsize=12 fillcolor="#E8F1FF"];
+
+    x_sparse     [label="Sparse Features (C1–C26)"];
+    x_dense      [label="Dense Features (I1–I13)"];
+    embed        [label="Embedding Layer"];
+    flatten_emb  [label="Flatten Embeddings"];
+    dense_mlp    [label="Dense MLP"];
+    target_item  [label="Target Item Embedding (C3)"];
+    hist_emb     [label="History Item Embeddings (Sequence)"];
+    attention    [label="DIN Attention (Activation Unit)"];
+    interest     [label="Interest Vector"];
+    concat       [label="Concat [Flatten + Dense + Interest]"];
+    final_mlp    [label="Final MLP Tower"];
+    output       [label="CTR Logit"];
+
+    x_sparse -> embed;
+    embed -> flatten_emb;
+
+    x_dense -> dense_mlp;
+
+    embed -> target_item;
+    hist_emb -> attention;
+    target_item -> attention;
+
+    attention -> interest;
+
+    flatten_emb -> concat;
+    dense_mlp -> concat;
+    interest -> concat;
+
+    concat -> final_mlp -> output;
+
+    {rank=same flatten_emb dense_mlp interest}
+}

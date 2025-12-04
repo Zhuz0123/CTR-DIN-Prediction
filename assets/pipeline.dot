@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=TB;
+  node [shape=box style=rounded fontsize=12 fontname="Arial"];
+
+  raw [label="Raw Criteo Dataset (1M rows)"];
+  converted [label="Normalized + Hashed features"];
+  processed [label="Processed CSV"];
+  dataloader [label="Dataloader (dense + sparse + label + hist_items for DIN)"];
+  wide_deep [label="Wide&Deep\nAUC=0.6759"];
+  deepfm [label="DeepFM\nAUC=0.7676"];
+  din [label="DIN (behavior sequence + attention)\nAUC=0.8347"];
+
+  raw -> converted [label="convert_criteo_raw.py"];
+  converted -> processed [label="feature_engineering.py"];
+  processed -> dataloader [label="dataset.py"];
+  dataloader -> wide_deep;
+  dataloader -> deepfm;
+  dataloader -> din;
+}
