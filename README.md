@@ -36,32 +36,35 @@ Wide&Deep → DeepFM → DIN（Deep Interest Network）
 
 ## 📂 项目结构
 
+```text
 CTR-DIN-Prediction/
 │
 ├── data/
-│ ├── raw/ # 原始数据（train-1m.txt / criteo.csv 等）
-│ └── processed/ # 特征工程输出 train.csv
+│   ├── raw/                     # 原始数据（未上传）
+│   └── processed/               # 特征工程输出（未上传）
 │
 ├── src/
-│ ├── convert_criteo_raw.py # 处理无表头文件 → Criteo 标准列名
-│ ├── feature_engineering.py # 密集特征归一化 / 稀疏特征编码
-│ ├── dataset.py # CriteoDataset / CriteoDinDataset（构建行为序列）
-│ ├── metrics.py # AUC / LogLoss 评估
-│ ├── train.py # Wide&Deep / DeepFM 训练入口
-│ ├── train_din.py # DIN 训练入口
-│ │
-│ ├── layers/
-│ │ ├── fm.py # FM 二阶特征交叉模块（DeepFM）
-│ │ └── attention.py # DIN Activation Unit 注意力机制
-│ │
-│ └── models/
-│ ├── wide_deep.py # Wide&Deep 模型
-│ ├── deepfm.py # DeepFM 模型
-│ └── din.py # DIN 模型
+│   ├── convert_criteo_raw.py    # 将无表头 tsv 转为标准 Criteo 列名
+│   ├── feature_engineering.py   # 特征工程（归一化、编码）
+│   ├── dataset.py               # CriteoDataset / CriteoDinDataset
+│   ├── metrics.py               # AUC / LogLoss
+│   ├── train.py                 # 训练 Wide&Deep / DeepFM
+│   ├── train_din.py             # 训练 DIN
+│   │
+│   ├── layers/
+│   │   ├── fm.py                # FM 二阶特征交叉
+│   │   └── attention.py         # DIN 注意力机制
+│   │
+│   └── models/
+│       ├── wide_deep.py         # Wide&Deep
+│       ├── deepfm.py            # DeepFM
+│       └── din.py               # DIN
 │
-├── experiments/ # 训练保存的 best_*.pt 权重
-├── assets/ # （可选）流程图 / 模型结构图
+├── experiments/                 # 保存模型权重（未上传）
+├── assets/                      # 可选：流程图 / 模型结构图 / 曲线图
 └── README.md
+
+```
 
 
 ---
